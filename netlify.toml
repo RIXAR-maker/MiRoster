@@ -1,0 +1,16 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+[[redirects]]
+  from = "/api/ics"
+  to = "/.netlify/functions/ics"
+  status = 200
+[[redirects]]
+  from = "/api/wx"
+  to = "/.netlify/functions/wx"
+  status = 200
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "no-referrer"
